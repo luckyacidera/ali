@@ -1,0 +1,23 @@
+/* v3.8: two font roles. Loaded LAST to out-prioritize previous version CSS.
+   No proprietary font files are included. */
+:root {
+  --font-body: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-heading: var(--font-body);
+  --font-mono: 'Anthropic Mono', 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-ui: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-data: var(--font-mono);
+}
+body, #root, .workspace, .auth-shell { font-family: var(--font-body); }
+.workspace :is(button,input,select,textarea), .auth-shell :is(button,input,select,textarea), .modal :is(button,input,select,textarea) { font-family: var(--font-body); }
+.workspace :is(h1,h2,h3,h4), .auth-shell :is(h1,h2,h3,h4), .workspace .metric strong, .workspace .cash-flow-summary strong { font-family: var(--font-heading); }
+.workspace :is(time,kbd,.nav-heading,.nav-badge,.task-count,.eyebrow,.tag,.semantic-badge,.priority-pill,.date-label,.tran-date,.tran-amount,.activity-row time,.editor-meta,.editor-breadcrumb,.task-table-head,.task-table-row time,.chart-inspector,.chart-legend,.chart-hint,.chart-wrapper svg text,.folder-row-mono,.income-pagination) { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+/* Keep font widths visually aligned without changing the Dashboard grid. */
+.workspace .ali-kpis .metric strong { font-variant-numeric: tabular-nums; }
+
+/* The appearance panel also demonstrates exactly the two active font roles. */
+.workspace .typography-showcase {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px;}
+.workspace .typography-showcase .type-sample {min-width:0;padding:16px;border-radius:14px;background:var(--soft);border:1px solid var(--border);display:flex;flex-direction:column;gap:7px;}
+.workspace .typography-showcase .type-sample strong {font-size:20px;line-height:1.15;overflow-wrap:anywhere;}
+.workspace .typography-showcase .type-sample small {font-size:12px;line-height:1.4;color:var(--muted);}
+@media (max-width:690px){.workspace .typography-showcase{grid-template-columns:minmax(0,1fr);}}

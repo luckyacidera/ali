@@ -1,0 +1,131 @@
+/* ALI v3.1 — spacious workspace. Loaded LAST for global consistency.
+   Body and headings Space Grotesk, data Anthropic Mono -> JetBrains Mono fallback. */
+:root {
+  --font-body: 'Space Grotesk Variable','Space Grotesk',system-ui,sans-serif;
+  --font-heading: 'Space Grotesk Variable','Space Grotesk',var(--font-body);
+  --font-mono: 'Anthropic Mono','JetBrains Mono Variable','JetBrains Mono',ui-monospace,monospace;
+  --radius-panel:24px; --radius-card:20px; --radius-input:13px;
+  --space-xs:8px; --space-sm:12px; --space-md:17px; --space-lg:23px; --space-xl:30px;
+  --height-control:44px; --height-nav:45px; --sidebar-width:239px;
+}
+.workspace {
+  --bg:#111417; --panel-base:#1c2026; --sidebar:#1c2026; --surface:#252b32;
+  --soft:#2b333c; --soft-hover:#333c46; --selected:#2b3949; --border:#363e48;
+  --text:#f5f6f8; --muted:#aeb8c3; --hint:#8b96a3; --primary:#a3bffc;
+  --primary-text:#14233c; --accent:#a3bffc; --accent-soft:#30435d;
+  font-family:var(--font-body); font-size:15px;line-height:1.42;
+}
+.workspace.theme-light {
+  --bg:#e9edf2; --panel-base:#f8f9fc; --sidebar:#f8f9fc; --surface:#fff;
+  --soft:#eff2f6; --soft-hover:#e8edf4; --selected:#e8efff; --border:#dce2e9;
+  --text:#202b3a; --muted:#687789; --hint:#8b98a8; --primary:#507ad2;
+  --primary-text:#fff; --accent:#507ad2; --accent-soft:#e8efff;
+}
+.workspace.font-small{font-size:14px}.workspace.font-large{font-size:16px}
+.workspace :is(button,input,select,textarea) {font-family:var(--font-body)}
+.workspace :is(h1,h2,h3,h4),.workspace .metric strong,.workspace .cash-flow-summary strong {font-family:var(--font-heading)}
+.workspace :is(.semantic-badge,.nav-badge,.priority-pill,.tiny-chip,.tag,kbd,time,.date-label,.tran-amount,.tran-date,.masked-password,.generated-box>span,.chart-wrapper svg text,.ali-activity-preview time) {font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+.workspace :is(.metric strong,.financial-stat strong) {font-variant-numeric:tabular-nums}
+.app-layout{padding:0 17px 17px;gap:17px}
+.sidebar{padding:16px 12px}.nav-entry{font-size:14px;gap:13px;margin:3px 0}.nav-entry svg{width:19px;height:19px}.profile-line{height:60px}
+.nav-group{margin-top:21px}.nav-heading{font-size:10px}
+.main-area{scrollbar-width:thin}
+.page:not(.ali-dashboard){padding:30px clamp(22px,2.8vw,43px) 48px}
+.page h1{font-size:29px}.page-heading p{font-size:14px}
+.panel-header{padding:18px 21px;gap:12px}.panel-header h2{font-size:17px;line-height:1.23}
+.panel-header p{font-size:13px}.inline-link{font-size:12px;gap:7px}
+.button{font-size:14px;font-weight:680;padding:10px 16px}
+.icon-button{width:37px;height:37px}.icon-button svg{width:19px;height:19px}
+.local-search{height:44px;min-width:200px}.local-search input{font-size:14px}
+.select-filter{font-size:14px}.settings-line strong{font-size:15px}.settings-line small{font-size:13px}
+.form label{font-size:12px}.form :is(input,select,textarea){font-size:14px}
+.task-row .task-text strong,.note-card h3,.recent-row strong,.transaction-row strong,.imported-file strong{font-size:14px}
+.task-row .task-text small,.note-card p,.recent-row small,.imported-file small{font-size:12px}
+/* Dashboard: previous KPI + chart composition restored to the large LEFT column;
+   productivity widgets form a quiet right-side column. No Spotify. */
+.main-area:has(.ali-dashboard){overflow:hidden}
+.ali-dashboard{height:100%;max-height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;gap:22px;padding:25px clamp(20px,2vw,31px) 29px}
+.dashboard-heading{min-height:74px;gap:18px}
+.dashboard-heading h1{font:800 clamp(26px,2.5vw,36px)/1.12 var(--font-heading);letter-spacing:-.05em}
+.dashboard-heading p{font-size:14px;margin:8px 0 0}.dashboard-heading .eyebrow{margin-bottom:9px}
+.eyebrow{font:620 10px/1.5 var(--font-mono);letter-spacing:.09em;margin-bottom:8px}
+.date-label{font-size:12px;padding:0 14px;height:43px}.dashboard-create{font-family:var(--font-body);font-size:13px;height:43px;padding:0 18px;border-radius:13px}
+.ali-dashboard-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(290px,1fr);gap:19px;min-height:0;flex:1}
+.ali-dashboard-grid>*{min-width:0;min-height:0}
+.ali-dashboard-main{display:grid;grid-template-rows:minmax(275px,.95fr) minmax(315px,1.35fr);gap:17px;min-height:0}
+.ali-dashboard-rail{display:grid;grid-template-rows:minmax(175px,1.38fr) minmax(135px,1.05fr) minmax(100px,.74fr) minmax(125px,1fr);gap:17px;min-height:0}
+.ali-dashboard-grid .panel{border-radius:var(--radius-card);min-height:0;min-width:0;overflow:hidden}
+.ali-dashboard-grid .panel-header{padding:17px 19px 12px;gap:12px}
+.ali-dashboard-grid .panel-header h2{font-size:16px}
+.ali-kpis{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px;min-height:0}
+.ali-kpis .metric{border-radius:var(--radius-card);min-height:0;gap:3px;padding:14px 19px 13px;justify-content:space-between;background:var(--surface)}
+.kpi-top{margin-bottom:1px}.kpi-icon{width:35px;height:35px;border-radius:11px}.kpi-icon svg{width:20px;height:20px}
+.kpi-name{font-size:13px;white-space:nowrap}.ali-kpis .metric strong{font:800 clamp(24px,2.3vw,33px)/1.08 var(--font-heading);letter-spacing:-.05em;margin:1px 0;max-width:100%}
+.ali-kpis .metric strong.money-metric{font-size:clamp(20px,1.9vw,28px)}
+.ali-kpis .metric small{font-size:11px;gap:8px;overflow:visible}.ali-kpis .semantic-badge{font-size:10px;padding:5px 8px}
+.ali-chart-panel{min-height:0}.ali-chart-panel .panel-header{padding-bottom:7px}
+.ali-chart-panel .chart-wrapper{margin:0 20px;padding:3px 4px 0;min-height:0;overflow:hidden}
+.ali-chart-panel .chart-wrapper svg{max-height:none;height:100%;min-height:0}
+.ali-chart-panel .cash-flow-summary{padding:12px 21px 15px;gap:17px;margin-top:2px}
+.ali-chart-panel .cash-flow-summary span{font-size:11px}.ali-chart-panel .cash-flow-summary strong{font-size:14px}
+.ali-overview-bottom{display:grid;grid-template-columns:1fr;min-height:0}.ali-overview-bottom .panel{min-height:0}
+.ali-overview-bottom .ali-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;align-items:center;padding:0 21px 13px;overflow:auto}
+.ali-overview-bottom .breakdown-row{margin:0}.ali-overview-bottom .breakdown-row>div:first-child{font-size:12px;margin-bottom:8px}.ali-overview-bottom .breakdown-track{height:7px}
+.ali-dashboard-rail .ali-tasks-widget,.ali-dashboard-rail .ali-notes-widget,.ali-dashboard-rail .ali-activity-widget,.ali-dashboard-rail .ali-credentials-widget{display:flex;flex-direction:column}
+.ali-dashboard-rail .compact-tasks,.ali-dashboard-rail .ali-notes-list,.ali-dashboard-rail .dashboard-list{min-height:0;overflow:auto;scrollbar-width:thin}
+.ali-dashboard-rail .compact-tasks{padding:0 15px 14px}.ali-dashboard-rail .compact-task{padding:10px 7px;gap:11px;min-height:39px}
+.ali-dashboard-rail .compact-task span{font-size:13px}.ali-dashboard-rail .compact-task small{font-size:11px}
+.ali-dashboard-rail .ali-notes-list{padding:0 15px 13px}.ali-dashboard-rail .ali-notes-list button{font-size:13px;min-height:40px;gap:12px}
+.ali-dashboard-rail .ali-activity-preview{font-size:12px;padding:13px 20px 20px;min-height:0}
+.ali-dashboard-rail .ali-credentials-widget .dashboard-list{padding:0 13px 10px}.ali-dashboard-rail .recent-row{padding:6px 9px;gap:12px}
+.ali-dashboard-rail .recent-row strong{font-size:13px}.ali-dashboard-rail .recent-row small{font-size:11px}.ali-dashboard-rail .site-icon{width:35px;height:35px;border-radius:11px}
+.ali-widget-empty{font-size:12px;padding:10px 17px;flex-wrap:wrap;line-height:1.4}
+/* Finite viewport at typical desktop sizes; on smaller screens let the page itself scroll
+   so cards stay usable instead of collapsing to tiny unreadable content. */
+@media (max-height:790px) and (min-width:1000px){
+  .main-area:has(.ali-dashboard){overflow:auto}
+  .ali-dashboard{min-height:790px;height:auto;max-height:none;overflow:visible}
+}
+@media(max-width:1220px){
+  .ali-dashboard-grid{grid-template-columns:minmax(0,1.65fr) minmax(275px,1fr);gap:15px}
+  .ali-dashboard-main,.ali-dashboard-rail{gap:13px}
+  .ali-kpis{gap:12px}.ali-kpis .metric{padding:12px 15px}
+}
+@media(max-width:900px){
+  .main-area:has(.ali-dashboard){overflow:auto}
+  .ali-dashboard{height:auto;min-height:100%;max-height:none;overflow:visible;padding:25px 23px 30px}
+  .ali-dashboard-grid{grid-template-columns:1fr;gap:19px}
+  .ali-dashboard-main{grid-template-rows:minmax(255px,auto) minmax(340px,auto);gap:17px}
+  .ali-dashboard-rail{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(220px,auto));gap:15px}
+  .ali-kpis .metric{min-height:112px}.ali-chart-panel .chart-wrapper{min-height:165px}
+  .ali-dashboard-rail .panel{min-height:210px}
+}
+@media(max-width:590px){
+  .dashboard-heading{align-items:flex-start}.dashboard-heading h1{font-size:25px}.dashboard-heading p{font-size:13px}
+  .dashboard-header-actions .date-label{display:none}.ali-dashboard{padding:19px 14px 25px;gap:19px}
+  .ali-dashboard-main{grid-template-rows:auto minmax(345px,auto)}
+  .ali-kpis{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto;gap:11px}
+  .ali-kpis .metric{min-height:145px;padding:13px;gap:5px}.ali-kpis .metric strong{font-size:24px}.ali-kpis .metric strong.money-metric{font-size:clamp(16px,4.4vw,21px)}
+  .ali-kpis .metric small{font-size:10px;white-space:normal}
+  .ali-overview-bottom .ali-breakdown{display:block;padding:2px 19px 18px}.ali-overview-bottom .breakdown-row{margin-bottom:12px}
+  .ali-dashboard-rail{grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(175px,auto))}
+  .ali-chart-panel .cash-flow-summary{gap:8px}.ali-chart-panel .cash-flow-summary strong{font-size:12px}
+  .workspace .page h1{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){.ali-dashboard *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Expense breakdown moved to its proper dedicated Expenses page. */
+.expense-breakdown-panel{margin:17px 0 22px}
+.expense-breakdown-panel .ali-breakdown{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;padding:4px 22px 21px}
+.expense-breakdown-panel .breakdown-row{margin:0}.expense-breakdown-panel .breakdown-row>div:first-child{font-size:13px}
+@media(max-width:700px){.expense-breakdown-panel .ali-breakdown{grid-template-columns:1fr}}
+/* Keep status cues visible even when the desktop window is moderately narrow. */
+@media (max-width:1320px){
+  .ali-kpis .metric small{display:flex;white-space:normal;line-height:1.25}
+  .ali-kpis .metric{gap:4px}
+}
+/* In a narrow app window, prioritize readable card height; the dashboard can scroll. */
+@media (max-width:900px){
+  .ali-dashboard-main{grid-template-rows:minmax(310px,auto) minmax(345px,auto)}
+  .ali-kpis .metric{min-height:145px}
+}

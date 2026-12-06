@@ -1,0 +1,52 @@
+/* ALI v3.7 — TWO-FONT SYSTEM + INTERACTIVE FINANCIAL CHARTS
+   Space Grotesk: all prose, headings, forms, buttons, navigation, KPIs.
+   Anthropic Mono (when installed) -> bundled JetBrains Mono: dates, tags,
+   code, tables, chart labels, aligned values.
+   This is intentionally loaded LAST so legacy v3.x rules cannot override it. */
+:root {
+  --font-body: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-heading: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'Anthropic Mono', 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --font-ui: var(--font-body);
+  --font-display: var(--font-heading);
+  --font-data: var(--font-mono);
+}
+body, #root, .workspace, .auth-shell {font-family:var(--font-body)}
+.workspace :is(button,input,select,textarea), .auth-shell :is(button,input,select,textarea), .modal :is(button,input,select,textarea) {font-family:var(--font-body)}
+.workspace :is(.nav-badge,.task-count,.task-table-head,.task-table-row time,.transaction-table,.income-pagination,.files-breadcrumb,.file-meta,.nav-heading,.eyebrow,.editor-meta,.editor-breadcrumb,.folder-item-meta,.font-mono,.chart-hint,.chart-inspector,.chart-legend,.kpi-name,.semantic-badge,.cash-flow-summary strong) {font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+/* Make task counters visually centered both in navigation and on the KPI card. */
+.workspace .nav-badge,.workspace .task-count {display:inline-grid;place-items:center;min-width:23px;min-height:23px;padding:2px 6px;line-height:1;text-align:center}
+.workspace .ali-kpis .metric-tasks > strong {width:100%;text-align:center;align-self:center;line-height:1.12}
+/* Dashboard: one horizontal row of four KPIs above a full graph. */
+.workspace .ali-dashboard {gap:15px}
+.workspace .ali-dashboard-main {display:flex;flex-direction:column;min-width:0;min-height:0;gap:14px}
+.workspace .ali-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;gap:10px;flex:none;min-width:0;align-items:stretch}
+.workspace .ali-kpis .metric {box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:145px;height:auto;padding:13px 12px 12px;gap:5px;overflow:hidden}
+.workspace .ali-kpis .metric .kpi-top {margin-bottom:0}
+.workspace .ali-kpis .metric .kpi-icon {width:30px;height:30px}
+.workspace .ali-kpis .metric .kpi-icon svg {width:18px;height:18px}
+.workspace .ali-kpis .metric .kpi-name {font:600 11px/1.3 var(--font-body);width:100%;min-height:0;white-space:normal;overflow:visible;letter-spacing:-.02em}
+.workspace .ali-kpis .metric strong,.workspace .ali-kpis .metric strong.money-metric {font:800 clamp(18px,1.7vw,27px)/1.16 var(--font-heading);min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;letter-spacing:-.045em;margin:0}
+.workspace .ali-kpis .metric strong.money-metric {font-size:clamp(16px,1.35vw,22px)}
+.workspace .ali-kpis .metric small {font-size:10px;display:flex!important;flex-wrap:nowrap;white-space:nowrap;min-width:0;overflow:hidden;align-items:center;gap:5px}
+.workspace .ali-kpis .metric small .semantic-badge {flex:none;font-size:9px;padding:4px 6px}
+.workspace .ali-dashboard-main .ali-chart-panel {box-sizing:border-box;display:flex;flex-direction:column;min-height:340px;height:clamp(340px,47vh,510px);flex:1 0 auto;overflow:hidden}
+.workspace .ali-chart-panel .chart-wrapper {position:relative;display:flex;flex-direction:column;flex:1;min-height:180px;margin:0 13px;padding:22px 1px 0;overflow:visible}
+.workspace .ali-chart-panel .chart-wrapper svg {width:100%;height:100%;min-height:150px;max-height:none;flex:1;overflow:visible}
+.workspace .chart-wrapper .chart-hint {position:absolute;top:0;right:7px;color:var(--hint);font-size:10px;line-height:1.15;white-space:nowrap;pointer-events:none}
+.workspace .chart-hit-zone {fill:transparent;cursor:crosshair;outline:none}
+.workspace .chart-hit-zone:focus-visible {stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 5;fill:color-mix(in srgb,var(--accent) 9%,transparent)}
+.workspace .chart-wrapper svg .chart-focus-line {stroke:var(--accent);stroke-opacity:.46;stroke-width:1.3;stroke-dasharray:4 5}
+.workspace .chart-wrapper svg .chart-focus-dot {fill:var(--accent);stroke:var(--surface);stroke-width:3;filter:drop-shadow(0 1px 3px #0003)}
+.workspace .chart-wrapper svg .chart-expense-dot {fill:var(--muted)}
+.workspace .chart-inspector {position:absolute;top:25px;transform:translateX(-50%);width:185px;max-width:calc(100% - 8px);padding:11px 13px;z-index:5;background:var(--panel-base);border:1px solid var(--border);box-shadow:0 12px 32px #0003;border-radius:12px;color:var(--text);pointer-events:none;font:11px/1.5 var(--font-mono)}
+.workspace .chart-inspector-title {font-weight:750;font-size:12px;display:flex;justify-content:space-between;gap:6px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--border)}
+.workspace .chart-inspector-title span {font-size:9px;color:var(--accent);letter-spacing:.06em}
+.workspace .chart-inspector > div:not(:first-child) {display:flex;justify-content:space-between;gap:6px;color:var(--muted)}
+.workspace .chart-inspector strong {font-weight:650;color:var(--text)}
+.workspace .ali-chart-panel .cash-flow-summary {flex-shrink:0}
+/* On narrow windows, prioritize legibility over forcing four unusably tiny cards. */
+@media(max-width:1180px){.workspace .ali-dashboard-grid{grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr)}}
+@media(max-width:1050px){.workspace .ali-dashboard-grid{grid-template-columns:minmax(0,1fr)}.workspace .ali-dashboard-main .ali-chart-panel{height:375px}}
+@media(max-width:670px){.workspace .ali-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.workspace .ali-kpis .metric{min-height:142px}.workspace .ali-kpis .metric strong.money-metric{font-size:clamp(16px,4vw,23px)}.workspace .ali-dashboard-main .ali-chart-panel{min-height:315px;height:350px}}
+@media(max-width:370px){.workspace .chart-hint{font-size:9px}.workspace .ali-kpis .metric{padding:11px 9px}.workspace .ali-kpis .metric .kpi-name{font-size:10px}}

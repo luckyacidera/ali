@@ -1,0 +1,139 @@
+/* ALI 3.4 — Folder items ARE the folder. No outer cards or icon-in-panel. */
+.folders-v2-page .folders-grid-v2 {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+  column-gap:28px;
+  row-gap:32px;
+  margin:6px 0 32px;
+  align-items:start;
+}
+.folders-v2-page .folder-item {
+  position:relative;
+  isolation:isolate;
+  min-width:0;
+  height:212px;
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.folders-v2-page .folder-silhouette {
+  position:relative;
+  display:block;
+  height:100%;
+  width:100%;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer;
+  transition:transform 160ms ease, filter 160ms ease;
+}
+/* A hard-edged raised tab, with a full-width folder face beneath it. */
+.folders-v2-page .folder-silhouette::before {
+  content:"";
+  position:absolute;
+  top:5px;
+  left:0;
+  width:46%;
+  height:60px;
+  border-radius:3px 3px 0 0;
+  clip-path:polygon(0 0,75% 0,86% 18%,100% 18%,100% 100%,0 100%);
+  background:color-mix(in srgb,var(--folder-hue) 57%,var(--surface));
+  box-shadow:inset 0 1px 0 #ffffff1e;
+}
+.folders-v2-page .folder-face {
+  position:absolute;
+  inset:38px 0 0;
+  z-index:1;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  min-width:0;
+  padding:29px 23px 23px;
+  border:1px solid color-mix(in srgb,var(--folder-hue) 63%,var(--border));
+  border-radius:3px;
+  background:linear-gradient(150deg,
+    color-mix(in srgb,var(--folder-hue) 40%,var(--surface)) 0%,
+    color-mix(in srgb,var(--folder-hue) 24%,var(--panel-base)) 100%);
+  box-shadow:inset 0 1px 0 #ffffff18,0 8px 20px #0000000c;
+}
+.folders-v2-page .folder-face::before {
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:4px;
+  background:color-mix(in srgb,var(--folder-hue) 66%,transparent);
+  opacity:.9;
+}
+.folders-v2-page .folder-label {display:flex;flex-direction:column;gap:8px;max-width:calc(100% - 30px);min-width:0}
+.folders-v2-page .folder-label strong {
+  display:block;
+  font:750 clamp(17px,1.65vw,21px)/1.2 var(--font-heading);
+  letter-spacing:-.025em;
+  overflow-wrap:anywhere;
+}
+.folders-v2-page .folder-label small {
+  color:var(--muted);
+  font:500 12px/1.2 var(--font-mono);
+  font-variant-numeric:tabular-nums;
+}
+.folders-v2-page .folder-enter {flex:none;opacity:.55;transform:translateY(1px)}
+.folders-v2-page .folder-silhouette:hover {transform:translateY(-4px);filter:brightness(1.08)}
+.folders-v2-page .folder-silhouette:hover .folder-enter {opacity:1}
+.folders-v2-page .folder-silhouette:focus-visible {outline:2px solid var(--accent);outline-offset:4px;border-radius:3px}
+.folders-v2-page .folder-menu {
+  position:absolute;
+  z-index:3;
+  top:55px;
+  right:12px;
+  display:flex;
+  gap:3px;
+  opacity:0;
+  transition:opacity 120ms ease;
+}
+.folders-v2-page .folder-item:hover .folder-menu,
+.folders-v2-page .folder-item:focus-within .folder-menu {opacity:1}
+.folders-v2-page .folder-menu button {
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  color:var(--text);
+  background:color-mix(in srgb,var(--surface) 75%,transparent);
+  border:1px solid color-mix(in srgb,var(--folder-hue) 22%,var(--border));
+  border-radius:3px;
+  cursor:pointer;
+}
+.folders-v2-page .folder-menu button:hover {background:var(--surface)}
+.folders-v2-page .folder-back-link {
+  grid-column:1/-1;
+  justify-self:start;
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  font:600 13px var(--font-body);
+  padding:0 0 2px;
+  cursor:pointer;
+}
+.folders-v2-page .folder-back-link:hover {color:var(--text)}
+@media(hover:none){.folders-v2-page .folder-menu{opacity:1}}
+@media(max-width:680px){
+  .folders-v2-page .folders-grid-v2 {grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:20px}
+  .folders-v2-page .folder-item{height:195px}
+}
+@media(max-width:450px){
+  .folders-v2-page .folders-grid-v2{grid-template-columns:1fr;gap:18px}
+  .folders-v2-page .folder-item{height:192px}
+}
+@media(prefers-reduced-motion:reduce){
+  .folders-v2-page .folder-silhouette,.folders-v2-page .folder-menu{transition:none}
+}

@@ -1,0 +1,35 @@
+.dashboard-player { --dp-card:#fbfcfd; --dp-line:#dfe6ea; --dp-text:#17212b; --dp-muted:#5d6b78; --dp-mint:#8fc7ae; --dp-mint-dark:#2f7d5c; --dp-soft:#eaf0f3; position:relative; background:var(--dp-card); border:1px solid var(--dp-line); border-radius:18px; padding:14px 16px; overflow:hidden; color:var(--dp-text); font:15px/1.4 'Manrope Variable',Manrope,system-ui,sans-serif; align-self:start; }
+.theme-dark .dashboard-player { --dp-card:#1a2027; --dp-line:#2a323b; --dp-text:#eef2f5; --dp-muted:#9aa7b3; --dp-mint-dark:#8fd0b0; --dp-soft:#2a333d; }
+.dashboard-player.live::before { content:''; position:absolute; inset:0; background:radial-gradient(110% 120% at 0% 0%,rgba(70,110,170,.16),transparent 60%); pointer-events:none; }
+.dp-main { position:relative; display:flex; gap:12px; align-items:center; }
+.dp-art { width:58px; height:58px; border-radius:12px; flex:none; object-fit:cover; box-shadow:0 6px 16px rgba(40,70,120,.2); }
+.dp-placeholder { display:grid; place-items:center; background:var(--dp-soft); color:var(--dp-muted); }
+.dp-meta { min-width:0; flex:1; }
+.dp-title { display:block; font-size:16px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dp-sub { display:flex; align-items:center; gap:7px; font-size:13px; color:var(--dp-muted); font-weight:500; white-space:nowrap; overflow:hidden; }
+.dp-sub>span:last-child { overflow:hidden; text-overflow:ellipsis; }
+.dp-eq { display:flex; gap:2px; align-items:flex-end; height:11px; flex:none; }
+.dp-eq b { width:2.5px; height:3px; background:var(--dp-mint-dark); border-radius:2px; animation:dp-equalizer 1s ease-in-out infinite; }
+.dp-eq b:nth-child(2) { animation-delay:-.4s; }.dp-eq b:nth-child(3) { animation-delay:-.7s; }
+.paused .dp-eq b { animation:none; }
+@keyframes dp-equalizer { 50% { height:11px; } }
+.dp-controls { display:flex; align-items:center; gap:2px; flex:none; }
+.dp-controls button { width:32px; height:32px; padding:0; border:0; border-radius:50%; display:grid; place-items:center; background:none; color:var(--dp-muted); cursor:pointer; }
+.dp-controls button:hover:not(:disabled) { background:var(--dp-soft); color:var(--dp-text); }
+.dp-controls .dp-play { width:40px; height:40px; background:var(--dp-mint); color:#0e2a1e; }
+.dp-controls .dp-play:hover:not(:disabled) { background:var(--dp-mint); filter:brightness(1.06); }
+.dp-controls button:disabled { opacity:.4; cursor:default; }
+.dp-progress { position:relative; display:flex; align-items:center; gap:10px; margin-top:12px; font-size:12px; font-weight:600; color:var(--dp-muted); font-variant-numeric:tabular-nums; }
+.dp-progress>span { min-width:32px; }.dp-progress>span:last-child { text-align:right; }
+.dp-progress input { min-width:0; flex:1; appearance:none; height:4px; border:0; border-radius:9px; padding:0; margin:5px 0; background:linear-gradient(to right,var(--dp-mint-dark) var(--progress),var(--dp-soft) var(--progress)); cursor:pointer; }
+.dp-progress input::-webkit-slider-thumb { appearance:none; width:10px; height:10px; border-radius:50%; background:var(--dp-mint-dark); opacity:0; }
+.dp-progress input:hover::-webkit-slider-thumb,.dp-progress input:focus-visible::-webkit-slider-thumb { opacity:1; }
+.dp-progress input:disabled { cursor:default; opacity:.5; }
+.dashboard-player button:focus-visible,.dp-progress input:focus-visible { outline:2px solid var(--dp-mint-dark); outline-offset:2px; }
+.dashboard-player.idle { display:flex; align-items:center; gap:12px; padding:12px 16px; flex-wrap:wrap; }
+.dp-idle-icon { width:36px; height:36px; border-radius:11px; background:var(--dp-soft); color:var(--dp-muted); display:grid; place-items:center; flex:none; }
+.dashboard-player.idle strong { font-size:14px; margin-right:6px; }.dashboard-player.idle div>span { font-size:13px; color:var(--dp-muted); }
+.dp-error { font-size:12px; color:var(--dp-muted); margin:8px 0 0; flex-basis:100%; }
+.workspace .ali-dashboard-rail { grid-template-rows:auto minmax(110px,1.4fr) minmax(90px,1fr) minmax(70px,.7fr); }
+@media(max-width:1100px) { .dp-main { flex-wrap:wrap; }.dp-controls { margin-left:auto; } }
+@media(prefers-reduced-motion:reduce) { .dp-eq b { animation:none; height:7px; } }

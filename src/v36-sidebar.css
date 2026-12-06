@@ -1,0 +1,97 @@
+/* ALI v3.6 — accessible, wide sidebar. Loaded after existing theme CSS. */
+.workspace {
+  --sidebar-width: 310px;
+}
+.workspace.font-large {
+  --sidebar-width: 336px;
+}
+/* Single width token controls both flex basis and actual panel width. */
+.workspace:not(.sidebar-collapsed) .app-layout > .sidebar {
+  flex: 0 0 var(--sidebar-width);
+  width: var(--sidebar-width);
+  min-width: 0;
+}
+.workspace .sidebar {
+  box-sizing: border-box;
+  padding-inline: 17px;
+}
+.workspace .sidebar .nav-entry {
+  min-height: 46px;
+  gap: 13px;
+  padding: 10px 14px;
+  font-size: 15.5px;
+  line-height: 1.26;
+  font-weight: 560;
+}
+.workspace.font-large .sidebar .nav-entry {font-size: 17px;min-height: 50px}
+.workspace .sidebar .nav-entry svg {width: 20px;height: 20px;flex: 0 0 20px}
+.workspace .sidebar .nav-entry > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.workspace .sidebar .nav-heading {font-size: 11px;letter-spacing: .095em}
+.workspace .sidebar .profile-line {gap: 11px;min-width: 0}
+.workspace .sidebar .profile-line > span {
+  min-width: 0;
+  flex: 1 1 auto;
+  font: 700 16px/1.2 var(--font-heading);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+/* Collapsed navigation stays compact, even with the wider expanded variant. */
+.workspace.sidebar-collapsed .app-layout > .sidebar {
+  flex: 0 0 78px;
+  width: 78px;
+  padding-inline: 10px;
+}
+.workspace.sidebar-collapsed .sidebar .nav-entry {padding-inline: 9px;justify-content: center}
+.workspace.sidebar-collapsed .sidebar .nav-entry > svg {margin-inline: auto}
+/* A drawer is preferable to squashing the workspace at laptop widths. */
+@media (max-width: 1180px) {
+  .workspace .app-layout > .sidebar,
+  .workspace.sidebar-collapsed .app-layout > .sidebar {
+    position: fixed;
+    z-index: 50;
+    top: 58px;
+    bottom: 13px;
+    left: 12px;
+    height: auto;
+    max-height: calc(100dvh - 71px);
+    width: min(336px, calc(100vw - 24px));
+    min-width: 0;
+    flex-basis: auto;
+    padding: 15px 17px;
+    transform: translateX(-120%);
+    overflow: hidden;
+    box-shadow: 0 22px 50px #00000055;
+  }
+  .workspace .app-layout > .sidebar.sidebar-show,
+  .workspace.sidebar-collapsed .app-layout > .sidebar.sidebar-show {transform: translateX(0)}
+  .workspace.sidebar-collapsed .sidebar :is(.profile-line > span,.profile-line > .icon-button,.nav-entry > span,.nav-heading,.nav-badge) {display: initial}
+  .workspace.sidebar-collapsed .sidebar .profile-line > span {display:block}
+  .workspace.sidebar-collapsed .sidebar .nav-heading {display:block}
+  .workspace.sidebar-collapsed .sidebar .nav-entry > span {display:block}
+  .workspace.sidebar-collapsed .sidebar .nav-badge {display:inline-flex}
+  .workspace.sidebar-collapsed .sidebar .nav-entry,
+  .workspace .sidebar .nav-entry {justify-content: flex-start;padding:10px 14px;font-size: 15.5px;min-height:46px}
+  .workspace.sidebar-collapsed.font-large .sidebar .nav-entry,
+  .workspace.font-large .sidebar .nav-entry {font-size: 17px;min-height:50px}
+  .workspace.sidebar-collapsed .sidebar .nav-entry > svg {margin:0}
+  .workspace.sidebar-collapsed .sidebar .nav-bottom .nav-entry {font-size:15.5px}
+  .workspace.sidebar-collapsed .sidebar .profile-line {justify-content:flex-start}
+  .workspace .app-layout > .main-area {width:100%;min-width:0;flex:1}
+}
+@media (max-width: 400px) {
+  .workspace .app-layout > .sidebar,
+  .workspace.sidebar-collapsed .app-layout > .sidebar {
+    width: min(320px, calc(100vw - 24px));
+    padding-inline: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workspace .sidebar {transition:none!important}
+}

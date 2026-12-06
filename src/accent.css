@@ -1,0 +1,37 @@
+.workspace.theme-light,.workspace.theme-dark { --accent-soft:color-mix(in srgb,var(--accent) 15%,var(--surface)); --selected:var(--accent-soft); }
+.workspace :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--accent-ink); outline-offset:3px; }
+.workspace input { accent-color:var(--accent); }
+.workspace :is(.button-solid,.dashboard-create,.editor-save,.cal-new,.task-state-check.checked,.switch.on) { background:var(--primary); color:var(--primary-text); border-color:transparent; }
+.workspace :is(.button-solid,.dashboard-create,.editor-save,.cal-new):hover:not(:disabled) { background:color-mix(in srgb,var(--primary) 88%,var(--primary-text)); }
+.workspace :is(.button-outline,.button-quiet,.inline-link,.icon-button:not(.danger),.kanban-add,.kanban-status-actions button,.editor-toolbar button,.editor-tools button,.row-actions button:not(:last-child),.income-pagination button,.cal-toolbar button,.folder-toolbar button) { color:var(--accent-ink); }
+.workspace .button-outline { background:var(--accent-soft); border-color:color-mix(in srgb,var(--accent) 35%,var(--border)); }
+.workspace :is(.nav-selected,.settings-nav button.selected,.segmented button.selected,.task-mode button.selected,.cal-switch button.selected,.folder-view-switch button.selected) { background:var(--accent-soft); color:var(--accent-ink); }
+.workspace .nav-entry.nav-selected { background:var(--accent-soft); color:var(--accent-ink); }
+.workspace .editor-toolbar button.selected { background:var(--accent-soft); color:var(--accent-ink); }
+.workspace :is(.nav-badge,.task-count,.tag) { background:var(--accent-soft); color:var(--accent-ink); }
+.workspace :is(.button-outline,.button-quiet,.inline-link,.icon-button:not(.danger),.kanban-add,.kanban-status-actions button):hover:not(:disabled) { background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent); }
+.workspace .accent-options button { color:#15181b; }
+.workspace .accent-options button.selected { outline-color:var(--accent-ink); }
+.workspace .action-dialog .action-danger { background:#aa3239; color:#fff; }
+.workspace .action-dialog .action-danger:hover { background:#912a30; color:#fff; }
+.settings-confirm-password { display:block; position:relative; min-width:0; }
+.settings-confirm-password input { width:100%; padding-right:44px; }
+.settings-confirm-password .icon-button { position:absolute; right:5px; top:50%; transform:translateY(-50%); }
+.workspace .cal-filter { padding-top:22px; }
+.workspace .cal-filter h3 { margin:0 0 18px; }
+.workspace .cal-filter label { display:flex; align-items:center; gap:12px; min-height:38px; margin:6px 0; padding:5px 3px; cursor:pointer; }
+.workspace .cal-filter input[type="checkbox"] { appearance:none; flex:none; width:19px; height:19px; min-height:0; margin:0; padding:0; border:1px solid var(--muted); border-radius:50%; background:var(--surface); display:grid; place-content:center; }
+.workspace .cal-filter input[type="checkbox"]:checked { background:var(--accent); border-color:var(--accent); }
+.workspace .cal-filter input[type="checkbox"]:checked::after { content:''; width:7px; height:4px; border:solid var(--primary-text); border-width:0 0 2px 2px; transform:translateY(-1px) rotate(-45deg); }
+.workspace .cal-filter label span { display:flex; align-items:center; gap:10px; border:0; padding:0; }
+.workspace .cal-filter label span::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--event-color); flex:none; }
+.workspace .mini-cal-grid button { width:29px; height:29px; padding:0; margin:auto; display:grid; place-items:center; border-radius:50%; }
+.workspace .folder-kind-tabs > button.selected { background:var(--accent-soft); color:var(--accent-ink); border-color:var(--accent); }
+.folder-upload-menu { position:relative; }
+.folder-upload-menu summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; }
+.folder-upload-menu summary::-webkit-details-marker { display:none; }
+.folder-upload-options { position:absolute; top:calc(100% + 8px); right:0; z-index:30; width:250px; padding:7px; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:12px; box-shadow:0 12px 30px #0003; }
+.folder-upload-options button { display:block; width:100%; text-align:left; padding:12px; border:0; border-radius:7px; background:none; color:var(--text); }
+.folder-upload-options button:hover:not(:disabled) { background:var(--accent-soft); color:var(--accent-ink); }
+.folder-upload-options small { display:block; padding:10px 12px; border-top:1px solid var(--border); font-size:11px; color:var(--muted); line-height:1.5; }
+.folders-v2-page .heading-actions { flex-wrap:wrap; }
