@@ -1,0 +1,46 @@
+# Dependencies and generated builds
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+*.tsbuildinfo
+
+# Local tooling, screenshots, downloads and exploratory previews
+.playwright-cli/
+output/
+.vscode/
+.idea/
+preview-*.html
+scrollbar-check.html
+DESIGN-SPEC.md
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Environment configuration and private keys
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
+
+# Personal workspace data, recovery keys, exports and backups
+ali-vault*.json*
+*recovery-key*.txt
+*recovery-key*.json
+pomodoro-settings.json
+data/
+backups/
+uploads/
+downloads/
+*.backup
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm

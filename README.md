@@ -1,6 +1,22 @@
-<p align="center">
+# ALI
 
-&#x20; <img src="./splash.png" alt="ALI — Releasing Soon" width="100%" />
+A local-first Windows workspace built with Tauri, React, and TypeScript.
 
-</p>
+Includes an encrypted credential vault, notes, tasks, calendar, folders, job tracking, income and expenses, plus a desktop notch widget with music controls and a Pomodoro timer.
 
+## Run
+
+Requires Node.js 20+, Rust, Microsoft C++ Build Tools, and WebView2.
+
+```powershell
+npm ci
+npm run desktop:dev
+```
+
+## Build
+
+```powershell
+npm run desktop:build
+```
+
+Keep your master password, recovery key, and encrypted backups private. Personal workspace data and local development artifacts are excluded from this repository.
