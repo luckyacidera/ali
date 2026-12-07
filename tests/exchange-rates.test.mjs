@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import ts from 'typescript';import {pathToFileURL} from 'node:url';
+const source=ts.transpile(fs.readFileSync('src/exchange-rates.ts','utf8'),{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}).replace("from 'decimal.js'",`from '${pathToFileURL(process.cwd()+'/node_modules/decimal.js/decimal.mjs').href}'`);
+const {HistoricalRates,emptyFxCache,convertRecord,sumAmounts}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+let disk=null,online=true,calls=[];const amounts={'2025-01-10':56,'2025-02-15':58,'2025-03-20':60,'2025-04-01':62};let changing=0;
+const storage={read:async()=>JSON.parse(JSON.stringify(disk)),save:async value=>{disk=JSON.parse(JSON.stringify(value));}};
+const request=async(url)=>{calls.push(url);const u=new URL(url),date=u.searchParams.get('date');await new Promise(r=>setTimeout(r,5));return {ok:true,json:async()=>u.pathname.endsWith('currencies')?[{type:'currency',iso_code:'PHP',name:'Peso'},{type:'currency',iso_code:'USD',name:'Dollar'}]:u.searchParams.get('quotes').split(',').map(quote=>({date,base:'EUR',quote,rate:quote==='USD'?1:amounts[date]+changing,providers:[{date:date==='2025-02-15'?'2025-02-14':date,key:'TEST'}]}))};};
+const rates=new HistoricalRates(storage,request,()=>online);
+const records=Object.keys(amounts).slice(0,3).map(date=>({amount:100,amountDecimal:'100',originalCurrency:'USD',date}));const originals=JSON.stringify(records);
+await Promise.all([rates.synchronize(records,'PHP'),rates.synchronize(records,'PHP')]);assert.equal(calls.length,3,'deduplicate concurrent dates');
+const converted=records.map(r=>convertRecord(r,'PHP',rates.cache));assert.deepEqual(converted.map(c=>c.amount),[5600,5800,6000]);assert.equal(sumAmounts(converted.map(c=>({amount:c.amount,displayDecimal:c.decimal}))),17400);assert.equal(converted[1].rateDate,'2025-02-14');assert.equal(JSON.stringify(records),originals);
+changing=100;await rates.synchronize(records,'PHP',true);assert.equal(convertRecord(records[0],'PHP',rates.cache).amount,5600,'historical snapshots fixed');
+online=false;const restarted=new HistoricalRates(storage,()=>{throw Error('Offline request');},()=>online);await restarted.load();assert.equal(convertRecord(records[2],'PHP',restarted.cache).amount,6000,'persistent offline conversion');assert.equal(convertRecord({...records[0],date:'2025-04-01'},'PHP',restarted.cache).amount.toString(),'NaN');assert.match(convertRecord({amount:100,date:'2025-01-10'},'PHP',restarted.cache).reason,/confirmation/);
+const override={...records[0],manualRate:{targetCurrency:'PHP',rate:'57.125',transactionDate:records[0].date}};assert.equal(convertRecord(override,'PHP',restarted.cache).amount,5712.5);assert.equal(convertRecord({...override,date:'2025-03-20'},'PHP',restarted.cache).amount,6000,'date change invalidates old manual override');
+assert.equal(sumAmounts([{amount:.1},{amount:.2}]),.3);const before=calls.length;await restarted.synchronize([{...records[0],date:'2025-04-01'}],'PHP');assert.equal(calls.length,before);online=true;await rates.synchronize([{...records[0],date:'2025-04-01'}],'PHP');assert.equal(convertRecord({...records[0],date:'2025-04-01'},'PHP',rates.cache).amount,16200);await rates.synchronize([{...records[0],date:'2025-03-20'}],'EUR');assert.equal(convertRecord(records[0],'EUR',rates.cache).amount,100);
+await Promise.all([rates.catalog(),rates.catalog()]);assert.equal(calls.filter(u=>u.includes('/currencies')).length,1);
+const failed=new HistoricalRates(storage,async()=>({ok:false,status:503}),()=>true);await failed.load();await failed.ensure('2025-05-01',['USD','PHP']);assert.match(failed.error,/503/);assert.equal(convertRecord(records[0],'PHP',failed.cache).amount,5600);
+console.log('PASS per-date conversion, decimal totals, weekend observation dates, request deduplication, persistent/offline cache, missing rates, stable snapshots, manual overrides, date changes, legacy safety and original data preservation.');
+
+const typesSource=ts.transpile(fs.readFileSync('src/types.ts','utf8'),{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022});
+const {migrateVault}=await import('data:text/javascript;base64,'+Buffer.from(typesSource).toString('base64'));
+const legacy={incomes:[{id:'legacy',source:'Old payment',amount:123.45,date:'2020-01-10',category:'Salary',notes:'unchanged'}],preferences:{currency:'USD'}};
+const migrated=migrateVault(legacy);assert.deepEqual(migrated.incomes,legacy.incomes);assert.equal(migrated.incomes[0].originalCurrency,undefined);assert.equal(migrated.preferences.currency,'USD');console.log('PASS legacy records retained without inferred currency.');

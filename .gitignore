@@ -44,3 +44,42 @@ downloads/
 *.db
 *.db-wal
 *.db-shm
+
+# Activation state and Cloudflare development credentials
+activation.json
+activation.lock
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Public exchange-rate cache belongs to local app data
+ali-exchange-rates.json
+
+# Machine-specific Cloudflare deployment config (commit the sanitized example)
+/backend/wrangler.jsonc
+/backend/wrangler.json
+/backend/wrangler.toml
+
+# Generated installers, reports and tool caches
+*.exe
+*.msi
+*.msix
+*.msixbundle
+*.appx
+*.dmg
+coverage/
+test-results/
+playwright-report/
+.cache/
+/artifacts/
+/release/
+
+# Additional database sidecars and private signing material
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3-wal
+*.sqlite3-shm
+*.jks
+*.keystore
+*.p8
+*.mobileprovision

@@ -20,3 +20,9 @@ npm run desktop:build
 ```
 
 Keep your master password, recovery key, and encrypted backups private. Personal workspace data and local development artifacts are excluded from this repository.
+
+## Activated installations
+
+Optional first-launch tracking uses Cloudflare Workers + D1. See [backend setup](backend/README.md) for deployment, privacy details, and the owner dashboard. Reporting is disabled in development builds and until an HTTPS endpoint is configured for a release build.
+
+[Historical currency conversion and offline cache](docs/historical-currency.md)

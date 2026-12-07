@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import ts from 'typescript';
+const js=ts.transpile(fs.readFileSync('src/task-order.ts','utf8'),{module:ts.ModuleKind.ESNext});
+const {compareTaskUrgency}=await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
+const make=(id,priority,dueDate='',dueTime='')=>({id,priority,dueDate,dueTime});
+const tasks=[make('low','low','2026-01-01'),make('missing','high'),make('later','high','2026-12-10'),make('medium','medium','2026-01-01'),make('pm','high','2026-12-07','15:00'),make('am','high','2026-12-07','09:00'),make('tie','high','2026-12-07','09:00')];
+assert.deepEqual([...tasks].sort(compareTaskUrgency).map(t=>t.id),['am','tie','pm','later','missing','medium','low']);
+assert.equal(tasks[0].id,'low');
+console.log('PASS priority, earliest deadline/time, undated last and stable ties.');

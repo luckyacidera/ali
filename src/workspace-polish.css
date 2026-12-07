@@ -212,3 +212,30 @@
 .workspace .task-timeline { margin-left:138px; }
 .workspace .timeline-row { padding:12px 14px; gap:13px; }
 .workspace .timeline-row>time { width:136px; margin-left:-153px; }
+
+.task-list-scroll { width:100%; overflow-x:auto; }
+.workspace .task-list-scroll .task-groups-v2 { min-width:960px; gap:12px; }
+.workspace .task-workspace-page .task-list-scroll :is(.task-table-head,.task-table-row) { grid-template-columns:minmax(150px,1.1fr) minmax(170px,1.35fr) 144px 76px 112px 92px 60px; min-width:0; gap:10px; }
+.workspace .task-workspace-page .task-list-scroll .task-table-wrap { overflow:visible; }
+.workspace .task-list-scroll .task-shared-head { border-top:0; border-bottom:1px solid var(--border); margin-bottom:0; }
+.workspace .task-table-row .task-name,.workspace .task-table-row .task-desc { display:block; width:100%; min-width:0; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.workspace .task-table-row .task-name { padding:0; }
+.workspace .task-table-row .task-list-dates { white-space:nowrap; }
+
+.note-workspace.notes-list-hidden { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); }
+.note-workspace .note-browser[hidden] { display:none; }
+.notes-panel-toggle { display:inline-grid; place-items:center; flex:none; width:30px; height:30px; padding:0; margin-right:4px; border:0; border-radius:6px; background:transparent; color:var(--accent-ink,var(--muted)); cursor:pointer; }
+.notes-panel-toggle:hover { background:var(--accent-soft,var(--soft)); }
+
+/* Modest rounding on status headers; column dividers remain straight. */
+.workspace .task-workspace-page .task-section-head { background:var(--soft); border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+.workspace .task-kanban .kanban-column>h2 { background:var(--soft); border:1px solid var(--border); border-radius:6px; padding:10px 12px; }
+
+.workspace .task-list-scroll .task-groups-v2 { gap:16px; }
+.workspace .task-workspace-page .task-section-head { height:42px; min-height:42px; border-color:color-mix(in srgb,var(--border) 55%,transparent); }
+.workspace .task-workspace-page .task-section-head>button { height:100%; min-height:0; }
+.workspace .task-list-scroll .task-table-wrap { margin-top:8px; border-bottom-color:color-mix(in srgb,var(--border) 50%,transparent); }
+.workspace .task-list-scroll .task-table-row { border-bottom-color:color-mix(in srgb,var(--border) 50%,transparent); }
+.workspace .task-list-scroll .task-shared-head { border-bottom-color:color-mix(in srgb,var(--border) 50%,transparent); }
+.workspace .task-kanban .kanban-column { border-right-color:color-mix(in srgb,var(--border) 55%,transparent); }
+.workspace .task-kanban .kanban-column>h2 { min-height:42px; border-color:color-mix(in srgb,var(--border) 55%,transparent); }

@@ -1,3 +1,4 @@
+mod installation;
 mod pomodoro;
 mod spotify;
 use std::sync::Mutex;
@@ -139,12 +140,14 @@ fn monitor_desktop(app:tauri::AppHandle){
 pub fn run() {
     tauri::Builder::default()
         .manage(WidgetState::default())
+        .manage(installation::InstallationReporter::default())
         .manage(pomodoro::PomodoroState::default())
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_clipboard_manager::init())
         .plugin(tauri_plugin_autostart::Builder::new().build())
         .plugin(tauri_plugin_notification::init())
-        .invoke_handler(tauri::generate_handler![pomodoro::pomodoro_configure, pomodoro::pomodoro_status, pomodoro::pomodoro_action, spotify::spotify_status, spotify::spotify_control, update_widget_data, get_widget_data, set_widget_expanded, minimize_to_widget, sync_widget_visibility, widget_action, quit_app])
+        .plugin(tauri_plugin_opener::init())
+        .invoke_handler(tauri::generate_handler![installation::installation_tracking_enabled, installation::installation_first_launch, pomodoro::pomodoro_configure, pomodoro::pomodoro_status, pomodoro::pomodoro_action, spotify::spotify_status, spotify::spotify_control, update_widget_data, get_widget_data, set_widget_expanded, minimize_to_widget, sync_widget_visibility, widget_action, quit_app])
         .setup(|app| {
             WebviewWindowBuilder::new(app, "widget", WebviewUrl::App("index.html?widget=1".into()))
                 .title("ALI hover widget").inner_size(280.0, 30.0).decorations(false)

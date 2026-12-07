@@ -13,3 +13,15 @@ export function weekSegments(entries:CalendarEntry[],days:string[]){
   return {entry,first,last,lane,continuesBefore:entry.date<days[0],continuesAfter:entry.endDate>days[6]};
  });
 }
+export function compareCalendarDuration(a:CalendarEntry,b:CalendarEntry){const duration=(entry:CalendarEntry)=>Date.parse(entry.endDate+'T12:00:00Z')-Date.parse(entry.date+'T12:00:00Z');return duration(b)-duration(a)||a.date.localeCompare(b.date)||a.start.localeCompare(b.start);}
+export function limitedWeekSegments(entries:CalendarEntry[],days:string[],limit=3){
+ const ordered=[...entries].sort(compareCalendarDuration);
+ const byDay=days.map(day=>ordered.filter(entry=>entry.date<=day&&entry.endDate>=day));
+ // Reserve stable lanes for long spans, then fill daily gaps with shorter items.
+ const cells:(CalendarEntry|null)[][]=days.map(()=>Array(limit).fill(null));
+ for(const segment of weekSegments(ordered,days)){if(segment.lane>=limit)continue;for(let column=segment.first;column<=segment.last;column++)cells[column][segment.lane]=segment.entry;}
+ for(let column=0;column<days.length;column++)for(const entry of byDay[column]){if(cells[column].some(item=>item?.id===entry.id&&item?.kind===entry.kind))continue;const lane=cells[column].findIndex(item=>!item);if(lane<0)break;cells[column][lane]=entry;}
+ const segments:ReturnType<typeof weekSegments>=[];
+ for(let lane=0;lane<limit;lane++)for(let column=0;column<days.length;){const entry=cells[column][lane];if(!entry){column++;continue;}const first=column;while(column+1<days.length&&cells[column+1][lane]?.id===entry.id&&cells[column+1][lane]?.kind===entry.kind)column++;const last=column;segments.push({entry,first,last,lane,continuesBefore:entry.date<days[first],continuesAfter:entry.endDate>days[last]});column++;}
+ return {segments,byDay,overflow:byDay.map(items=>Math.max(0,items.length-limit))};
+}

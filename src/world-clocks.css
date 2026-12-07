@@ -1,0 +1,26 @@
+.workspace .ali-dashboard-main .ali-chart-panel{min-height:430px;display:flex;flex-direction:column}
+.cashflow-clock-split{display:grid;grid-template-rows:minmax(220px,2fr) minmax(130px,1fr);flex:1;min-height:0}
+.cashflow-clock-chart{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.workspace .cashflow-clock-chart .empty-cashflow-plot{min-height:75px;margin:10px 0}
+.workspace .cashflow-clock-chart .empty-cashflow-plot svg{min-height:70px}
+.workspace .cashflow-clock-chart .empty-cashflow-footer{padding-top:10px;gap:8px}
+.workspace .cashflow-clock-chart .empty-cashflow-footer strong{font-size:12px}
+.workspace .cashflow-clock-chart .empty-cashflow-footer p{font-size:10px;margin:3px 0 0}
+.workspace .cashflow-clock-chart .empty-cashflow-footer .button{height:32px;min-height:32px;padding:6px 10px;font-size:11px}
+.world-clocks{position:relative;min-height:0;border-top:1px solid var(--border);padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.world-clocks>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}.world-clocks h2{margin:0;font-size:13px;font-weight:650}.world-clocks button{cursor:pointer}.world-clock-add{display:flex;align-items:center;gap:5px;background:none;color:var(--accent-ink);border:0;font-size:11px;padding:3px}
+.world-clock-list{display:flex;gap:20px;overflow:auto;min-height:0;flex:1;padding-bottom:3px}.world-clock{min-width:145px;flex:1;padding-right:16px;border-right:1px solid var(--border)}.world-clock:last-child{border:0;padding-right:0}.world-clock>div{display:flex;align-items:center;justify-content:space-between;gap:8px}.world-clock strong{font-size:11px;font-weight:600;white-space:nowrap}.world-clock button{display:grid;place-items:center;background:none;border:0;color:var(--muted);padding:3px}.workspace .world-clock time{display:block;font:600 22px/1.4 var(--font-body);font-variant-numeric:tabular-nums;color:var(--text);margin:4px 0 2px;white-space:nowrap}.world-clock small{font-size:10px;color:var(--muted);white-space:nowrap}.world-clock-empty{font-size:12px;color:var(--muted)}
+.world-clock-picker{position:absolute;right:12px;bottom:calc(100% - 40px);width:min(320px,calc(100% - 24px));padding:8px;border:1px solid var(--border);border-radius:10px;background:var(--surface);box-shadow:0 10px 30px #0002;z-index:40}.world-clock-picker>div:first-child{display:flex;align-items:center;gap:6px}.world-clock-picker input{min-width:0;flex:1;border:1px solid var(--border);border-radius:6px;background:var(--soft);color:var(--text);padding:9px;font-size:12px}.world-clock-picker>div>button{border:0;background:none;color:var(--muted);padding:4px}.world-clock-results{display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto;margin-top:6px}.world-clock-results button{text-align:left;border:0;background:none;color:var(--text);padding:9px 10px;border-radius:5px;font-size:12px}.world-clock-results button:hover,.world-clock-results button:focus-visible{background:var(--accent-soft);color:var(--accent-ink)}.world-clock-results p{font-size:12px;color:var(--muted)}
+@media(max-width:700px){.cashflow-clock-split{grid-template-rows:minmax(250px,2fr) minmax(140px,1fr)}.world-clock-list{gap:14px}.workspace .world-clock time{font-size:20px}}
+.workspace .ali-dashboard-main>.cashflow-clock-split{display:grid;grid-template-rows:minmax(280px,2fr) minmax(140px,1fr);gap:16px;flex:1;min-height:436px}
+.workspace .ali-dashboard-main .cashflow-clock-split>.ali-chart-panel{min-height:0;height:100%;margin:0;overflow:hidden}
+.workspace .cashflow-clock-chart{flex:1;min-height:0}
+.workspace .cashflow-clock-split>.world-clocks{border:1px solid var(--border);border-radius:var(--radius-panel,18px);min-height:0;background:var(--surface)}
+@media(max-width:700px){.workspace .ali-dashboard-main>.cashflow-clock-split{grid-template-rows:minmax(320px,2fr) minmax(160px,1fr);gap:14px;min-height:494px}}
+.workspace .world-clock-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));align-content:start;gap:8px;overflow:auto;padding:2px}
+.workspace .world-clock{min-width:0;border:1px solid var(--border);border-radius:7px;background:var(--soft);padding:8px 10px}
+.workspace .world-clock:last-child{border:1px solid var(--border);padding:8px 10px}
+.workspace .world-clock strong{overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.workspace .world-clock time{font-size:17px;line-height:1.3;margin:2px 0;font-weight:600}
+.workspace .world-clock small{display:block;overflow:hidden;text-overflow:ellipsis;font-size:9px}
+.workspace .world-clock-empty{grid-column:1/-1}

@@ -1,3 +1,5 @@
+import type {MonetaryRecord} from './exchange-rates';
+type MonetaryFields=Omit<MonetaryRecord,'amount'|'date'>;
 export type Priority = 'high' | 'medium' | 'low';
 export type TaskStatus = 'todo' | 'in-progress' | 'review' | 'done' | 'canceled';
 export type Category = 'Food' | 'Transport' | 'Shopping' | 'Bills' | 'Health' | 'Other';
@@ -17,6 +19,7 @@ export interface Task {
   dueTime?: string;
   createdAt: string;
   tags?: string[];
+  checklist?: {id:string;text:string;done:boolean}[];
   trackedMinutes?: number;
   assignee?: string;
 }
@@ -68,7 +71,7 @@ export interface CalendarEvent {
   category: 'Personal' | 'Business' | 'Family' | 'Holiday' | 'Other';
   notes: string;
 }
-export interface Expense {
+export interface Expense extends MonetaryFields {
   id: string;
   title: string;
   amount: number;
@@ -76,7 +79,7 @@ export interface Expense {
   date: string;
   notes: string;
 }
-export interface Income {
+export interface Income extends MonetaryFields {
   id: string;
   source: string;
   amount: number;
@@ -91,6 +94,7 @@ export interface ActivityEntry {
   timestamp: string;
 }
 export interface VaultData {
+  links?: import('./FavoriteLinks').FavoriteLink[];
   jobs: JobApplication[];
   events: CalendarEvent[];
   tasks: Task[];
@@ -102,8 +106,12 @@ export interface VaultData {
   incomes: Income[];
   activity: ActivityEntry[];
   preferences: {
+    worldClocks?: (string|import('./clock-data').SavedClock)[];
+    clockFormat?: '12'|'24';
+    clockStyle?: 'digital'|'analog';
+    mainClock?: {zone:string;city:string};
     idleLockMinutes: number;
-    currency: 'PHP' | 'USD';
+    currency: string;
     displayName: string;
     theme: Theme;
     fontSize: FontSize;
@@ -114,7 +122,7 @@ export interface VaultData {
   };
 }
 export const blankVault = (): VaultData => ({
-  jobs: [], events: [], tasks: [], secrets: [], expenses: [], notes: [], folders: [], files: [], incomes: [], activity: [],
+  links: [], jobs: [], events: [], tasks: [], secrets: [], expenses: [], notes: [], folders: [], files: [], incomes: [], activity: [],
   preferences: { idleLockMinutes: 5, currency: 'PHP', displayName: 'ALI', theme: 'dark', fontSize: 'medium', taskReminders: false, spotifyUrl: '' },
 });
 
@@ -124,6 +132,7 @@ export function migrateVault(value: VaultData): VaultData {
   return {
     ...initial,
     ...value,
+    links: Array.isArray(value.links) ? value.links : [],
     jobs: Array.isArray(value.jobs) ? value.jobs : [],
     events: Array.isArray(value.events) ? value.events : [],
     tasks: Array.isArray(value.tasks) ? value.tasks : [],

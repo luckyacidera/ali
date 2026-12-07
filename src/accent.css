@@ -2,7 +2,7 @@
 .workspace :is(button,a,input,select,textarea):focus-visible { outline:2px solid var(--accent-ink); outline-offset:3px; }
 .workspace input { accent-color:var(--accent); }
 .workspace :is(.button-solid,.dashboard-create,.editor-save,.cal-new,.task-state-check.checked,.switch.on) { background:var(--primary); color:var(--primary-text); border-color:transparent; }
-.workspace :is(.button-solid,.dashboard-create,.editor-save,.cal-new):hover:not(:disabled) { background:color-mix(in srgb,var(--primary) 88%,var(--primary-text)); }
+.workspace :is(.button-solid,.dashboard-create,.editor-save,.cal-new):hover:not(:disabled) { background:var(--primary-hover,var(--primary)); color:var(--primary-text); opacity:1; }
 .workspace :is(.button-outline,.button-quiet,.inline-link,.icon-button:not(.danger),.kanban-add,.kanban-status-actions button,.editor-toolbar button,.editor-tools button,.row-actions button:not(:last-child),.income-pagination button,.cal-toolbar button,.folder-toolbar button) { color:var(--accent-ink); }
 .workspace .button-outline { background:var(--accent-soft); border-color:color-mix(in srgb,var(--accent) 35%,var(--border)); }
 .workspace :is(.nav-selected,.settings-nav button.selected,.segmented button.selected,.task-mode button.selected,.cal-switch button.selected,.folder-view-switch button.selected) { background:var(--accent-soft); color:var(--accent-ink); }
@@ -35,3 +35,9 @@
 .folder-upload-options button:hover:not(:disabled) { background:var(--accent-soft); color:var(--accent-ink); }
 .folder-upload-options small { display:block; padding:10px 12px; border-top:1px solid var(--border); font-size:11px; color:var(--muted); line-height:1.5; }
 .folders-v2-page .heading-actions { flex-wrap:wrap; }
+
+/* Use contrast-adjusted accent ink on pale light-mode surfaces. */
+.workspace.theme-light :is(.ali-widget-empty button,.inline-link:hover,.credential-card-actions button[aria-pressed="true"],.folder-file-thumb:hover,.folder-content-grid-item:hover>svg,.chart-inspector-title span) { color:var(--accent-ink); }
+.workspace .note-editor .editor-tools .editor-save:hover:not(:disabled) { background:var(--primary-hover,var(--primary)); color:var(--primary-text); opacity:1; }
+.workspace .mini-accent-btn { background:var(--primary); color:var(--primary-text); }
+.workspace .mini-accent-btn:hover:not(:disabled) { background:var(--primary-hover,var(--primary)); color:var(--primary-text); opacity:1; }

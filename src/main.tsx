@@ -1,3 +1,5 @@
+import {AppTooltip} from './Tooltip';
+import './tooltip.css';
 import '@fontsource-variable/manrope';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
@@ -25,4 +27,12 @@ import './widget.css';
 import './dashboard-player.css';
 import './credential-card.css';
 
-ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode>{new URLSearchParams(window.location.search).has('widget')?<WidgetApp/>:<App/>}</React.StrictMode>);
+ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><AppTooltip/>{new URLSearchParams(window.location.search).has('widget')?<WidgetApp/>:<App/>}</React.StrictMode>);
+
+import './modal-polish.css';
+
+import './world-clocks.css';
+
+import './folder-entry-cards.css';
+
+import './dashboard-adaptive.css';
